@@ -14,7 +14,7 @@
 ## US2 - Automated quality foundation
 
 - [<] [T5] Configure JUnit 5 and AssertJ, and add a GitHub Actions workflow to run tests for relevant changes and pull requests to `master`.
-- [ ] [T6] Configure JaCoCo to enforce at least 80% coverage for `model`. **Depends on:** T2, T5.
+- [-] [T6] Configure JaCoCo to enforce at least 80% coverage for `model`. **Depends on:** T2, T5.
 - [ ] [T7] Configure Checkstyle as an automated quality check and include it in the pull-request workflow. **Depends on:** T5.
 
 ## US3 - Traceable architecture
