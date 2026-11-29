@@ -26,6 +26,17 @@ This project follows a lean, docs-first SDD Agile workflow.
 - **Project Bootstrapping (EPIC0):** During the initialization of a new project, the agent **must not** use the pre-existing scaffold files, template files, `README.md`, or `package.json` to infer or guess the target project's business specs, architecture, or roadmap. These files are template placeholders. The agent **must** pause and run an interactive Q&A session with the PM (using `grill-me` or via chat) before editing or creating `specs/SPECS.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, or `AGENTS.md`.
 - The agent may draft only when the required inputs are already present in the target project's finalized docs or explicitly provided by the PM.
 - When in doubt, ask before acting.
+- Project code rules:
+  - The `model` package is 100% Java and must not import `javafx.*` or depend on resolution, sound, or keyboard input.
+  - Structural model changes must update the relevant Mermaid diagrams under `docs/`.
+  - New mechanics must be implemented and validated with primitives/placeholders before final art is integrated.
+  - The minimum coverage target for the `model` package is 80% with JaCoCo.
+  - Pull Requests to `master` must pass unit tests and the documented quality checks.
+- Git restrictions:
+  - Only humans may read or manipulate Git repository state.
+  - AI agents must ask a human to perform Git operations or repository queries.
+- Validation restrictions:
+  - AI agents may create tests and review quality checks, but humans execute tests and approve validation results.
 
 ## Navigation Rule
 
