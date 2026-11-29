@@ -43,6 +43,65 @@ are outside the architecture.
 - AI agents may edit project files and create tests, but humans execute tests
   and validate results.
 
+## EPIC1 Walking Skeleton
+
+The initial executable is a 800 x 600 JavaFX application. The application
+creates a framework-independent `Mecha` model, binds its position to a Canvas
+view, and starts an `AnimationTimer` that targets 60 FPS.
+
+```mermaid
+flowchart TD
+    MAIN[ProjectDawApplication main] --> STAGE[JavaFX Stage]
+    STAGE --> SCENE[800 x 600 Scene]
+    SCENE --> VIEW[MechaView]
+    VIEW --> CANVAS[JavaFX Canvas]
+    VIEW --> TIMER[AnimationTimer]
+    MODEL[Mecha] --> VIEW
+    MODEL -->|clamped position| CANVAS
+```
+
+### MVC Boundaries
+
+```mermaid
+flowchart LR
+    subgraph MODEL["Model"]
+        MECHA[Mecha]
+    end
+
+    subgraph VIEW["View"]
+        MECHAVIEW[MechaView]
+        CANVAS[Canvas]
+    end
+
+    subgraph CONTROLLER["Controller/Application"]
+        APP[ProjectDawApplication]
+    end
+
+    APP -->|creates| MECHA
+    APP -->|creates| MECHAVIEW
+    APP -->|keyboard events| MECHA
+    MECHA -->|position| MECHAVIEW
+    MECHAVIEW --> CANVAS
+```
+
+### Keyboard and Rendering Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Scene
+    participant App as ProjectDawApplication
+    participant Mecha
+    participant View as MechaView
+
+    User->>Scene: Arrow or WASD key
+    Scene->>App: KeyCode
+    App->>Mecha: move(deltaX, deltaY)
+    Mecha->>Mecha: clamp position
+    Mecha-->>View: getX(), getY()
+    View->>View: render 40 x 40 square
+```
+
 ## Repository Layers
 
 - `AGENTS.md`: constitution and navigation rules for agents.

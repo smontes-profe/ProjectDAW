@@ -19,7 +19,7 @@
 
 ## US3 - Traceable architecture
 
-- [ ] [T8] Create Mermaid diagrams under `docs/` for the executable skeleton, MVC boundaries, and primary model-view communication. **Depends on:** T1, T2, T3, T4.
+- [<] [T8] Create Mermaid diagrams under `docs/` for the executable skeleton, MVC boundaries, and primary model-view communication. **Depends on:** T1, T2, T3, T4.
 
 ## Validation Note
 
