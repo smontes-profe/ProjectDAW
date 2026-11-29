@@ -2,20 +2,46 @@
 
 ## Purpose
 
-This project is a lightweight scaffold for Spec Driven Development combined with Agile.
+Rogue D.A.W. is a Java desktop mecha bullet-heaven/roguelite built as a
+reference project for first-year DAW students. The architecture makes model,
+view, collaboration, testing, automation, and delivery concepts visible in a
+single maintainable system.
+
+## Technology Stack
+
+- Java 21 LTS.
+- JavaFX.
+- FXML and CSS for menus, selection screens, HUD, and upgrade cards.
+- A dedicated JavaFX Canvas for the 60 FPS real-time render loop.
+- JUnit 5 and AssertJ for unit tests.
+- JaCoCo for model coverage, with an 80% minimum.
+- Checkstyle for code quality.
+- GitHub Actions for continuous integration.
+- `jpackage` for native installable releases.
+- Local JSON persistence for records or unlocks.
+
+Unity, Unreal, LibGDX, online services, and external rigid-body physics engines
+are outside the architecture.
 
 ## Core Design
 
-- Markdown-first documentation.
-- Specs separated by functionality and epic.
-- Small, reusable skills instead of large prompts.
-- Lean context loading: each agent reads only what it needs.
+- Strict Model-View-Controller separation.
+- The `model` package contains 100% Java logic and must not import `javafx.*`.
+- The model does not depend on resolution, sound, or keyboard input.
+- The view uses FXML/CSS and the Canvas placeholder-first strategy.
+- Observer coordinates event-driven communication.
+- State represents reactor heat behavior.
+- Strategy represents automatic targeting behavior.
+- Factory assembles mecha configurations.
+- Object Pool manages projectile reuse.
+- Collisions use efficient AABB or circle geometry implemented in the model.
+- Markdown and Mermaid are the documentation formats.
+- Specs are separated by epic and functionality.
 - Docs are the source of truth.
-- A tiny curated `skills/` set covers clarification, architecture, and TDD.
-- Verification happens inside `Implement`, so testing is not a separate sprint phase.
-- Optional skills can be used inside `Spec`, `Plan`, `Tasks`, or `Implement` when they fit the current phase.
-- Skills can be installed as `none`, `manual`, or `auto`, but only when the user opts in.
-- External capabilities are added through MCP when needed.
+- Verification happens in the implementation workflow.
+- Git operations are restricted to human developers.
+- AI agents may edit project files and create tests, but humans execute tests
+  and validate results.
 
 ## Repository Layers
 
