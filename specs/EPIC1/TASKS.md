@@ -9,7 +9,7 @@
 - [<] [T1] Prepare the JavaFX application entry point and game window.
 - [<] [T2] Implement the mech movement model in framework-independent Java and add focused model unit tests. **Depends on:** T5.
 - [<] [T3] Implement the Canvas view and 60 FPS-targeted render loop with a geometric mech. **Depends on:** T1, T2.
-- [ ] [T4] Implement keyboard controls and integrate movement within the playable area. **Depends on:** T2, T3.
+- [<] [T4] Implement keyboard controls and integrate movement within the playable area. **Depends on:** T2, T3.
 
 ## US2 - Automated quality foundation
 
