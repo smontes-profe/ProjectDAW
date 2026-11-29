@@ -26,6 +26,16 @@ class MechaTest {
     }
 
     @Test
+    void supportsCombinedHorizontalAndVerticalMovement() {
+        Mecha mecha = new Mecha(100, 100, 800, 600);
+
+        mecha.move(8, -8);
+
+        assertThat(mecha.getX()).isEqualTo(108);
+        assertThat(mecha.getY()).isEqualTo(92);
+    }
+
+    @Test
     void clampsMovementAtEveryBoundary() {
         Mecha mecha = new Mecha(100, 100, 800, 600);
 
