@@ -13,8 +13,8 @@ Status legend:
 | ID     | Name                                      | Objective                                                                                                      | Status    | Finished |
 | ------ | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------- | -------- |
 | EPIC0  | First product epic                        | Establish the project constitution, initial specs, architecture, roadmap, and SDD execution foundation.       | done      |          |
-| EPIC1  | Foundations, CI/CD and Walking Skeleton   | Deliver a 60 FPS executable skeleton with a movable mech, strict MVC structure, passing CI tests, and UML.     | done      |          |
-| EPIC2  | Core combat and wave system               | Add automatic shooting, pursuing enemies, collisions, and game-over behavior.                                  | spec      |          |
+| EPIC1  | Foundations, CI/CD and Walking Skeleton   | Deliver a 60 FPS executable skeleton with a movable mech, strict MVC structure, passing CI tests, and UML.     | review    |          |
+| EPIC2  | Core combat and wave system               | Add automatic shooting, pursuing enemies, collisions, and game-over behavior.                                  | new       |          |
 | EPIC3  | Visual identity, UI/FXML and base art     | Add the FXML main menu and the first AI-generated sprites ready for view integration. This epic may run in parallel. | new |          |
 | EPIC4  | Basic mechanics and initial map           | Add reactor heat via State and an interactive initial map.                                                     | new       |          |
 | EPIC5  | In-game progression and tactical HUD      | Add level progression, FXML upgrade cards, and a real-time tactical HUD.                                      | new       |          |

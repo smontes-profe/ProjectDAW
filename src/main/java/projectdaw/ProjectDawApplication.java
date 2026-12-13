@@ -13,17 +13,32 @@ import java.util.Set;
 
 public class ProjectDawApplication extends Application {
 
+    /** Distance moved for each active direction on a movement frame. */
     private static final double MOVEMENT_STEP = 8;
-    private static final double FRAME_DURATION_NANOSECONDS = 1_000_000_000.0 / 60.0;
+    /** Minimum time between movement updates at the target frame rate. */
+    private static final double FRAME_DURATION_NANOSECONDS =
+            1_000_000_000.0 / 60.0;
+    /** Width of the playable scene. */
+    private static final int SCENE_WIDTH = 800;
+    /** Height of the playable scene. */
+    private static final int SCENE_HEIGHT = 600;
 
+    /** Keys currently held down, including simultaneous inputs. */
     private final Set<KeyCode> pressedKeys = new HashSet<>();
+    /** Timestamp of the last movement update. */
     private long previousMovementFrame;
 
+    /**
+     * Creates the playable scene when the JavaFX runtime starts.
+     *
+     * @param primaryStage stage supplied by the JavaFX runtime
+     */
     @Override
-    public void start(Stage primaryStage) {
-        Mecha mecha = new Mecha(400, 300, 800, 600);
+    public void start(final Stage primaryStage) {
+        Mecha mecha = new Mecha(SCENE_WIDTH / 2, SCENE_HEIGHT / 2,
+                SCENE_WIDTH, SCENE_HEIGHT);
         MechaView mechaView = new MechaView(mecha);
-        Scene scene = new Scene(mechaView.getRoot(), 800, 600);
+        Scene scene = new Scene(mechaView.getRoot(), SCENE_WIDTH, SCENE_HEIGHT);
         scene.setOnKeyPressed(event -> pressedKeys.add(event.getCode()));
         scene.setOnKeyReleased(event -> pressedKeys.remove(event.getCode()));
         startMovementLoop(mecha);
@@ -34,13 +49,16 @@ public class ProjectDawApplication extends Application {
 
     /**
      * Reads all currently pressed movement keys once per target frame.
+     *
+     * @param mecha model to move
      */
-    private void startMovementLoop(Mecha mecha) {
+    private void startMovementLoop(final Mecha mecha) {
         AnimationTimer movementTimer = new AnimationTimer() {
             @Override
-            public void handle(long currentFrameTime) {
+            public void handle(final long currentFrameTime) {
                 if (previousMovementFrame == 0
-                        || currentFrameTime - previousMovementFrame >= FRAME_DURATION_NANOSECONDS) {
+                        || currentFrameTime - previousMovementFrame
+                        >= FRAME_DURATION_NANOSECONDS) {
                     moveMecha(mecha);
                     previousMovementFrame = currentFrameTime;
                 }
@@ -49,7 +67,7 @@ public class ProjectDawApplication extends Application {
         movementTimer.start();
     }
 
-    private void moveMecha(Mecha mecha) {
+    private void moveMecha(final Mecha mecha) {
         double deltaX = 0;
         double deltaY = 0;
 
@@ -69,7 +87,7 @@ public class ProjectDawApplication extends Application {
         mecha.move(deltaX, deltaY);
     }
 
-    private boolean isPressed(KeyCode... keyCodes) {
+    private boolean isPressed(final KeyCode... keyCodes) {
         for (KeyCode keyCode : keyCodes) {
             if (pressedKeys.contains(keyCode)) {
                 return true;
@@ -78,7 +96,12 @@ public class ProjectDawApplication extends Application {
         return false;
     }
 
-    public static void main(String[] args) {
+    /**
+     * Launches the JavaFX application.
+     *
+     * @param args command-line arguments passed to JavaFX
+     */
+    public static void main(final String[] args) {
         launch(args);
     }
 }

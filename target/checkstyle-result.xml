@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="C:\MAMP\htdocs\ProjectDAW\src\main\java\projectdaw\model\Mecha.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\main\java\projectdaw\model\package-info.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\main\java\projectdaw\package-info.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\main\java\projectdaw\ProjectDawApplication.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\main\java\projectdaw\view\MechaView.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\main\java\projectdaw\view\package-info.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\test\java\projectdaw\model\MechaTest.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\test\java\projectdaw\model\package-info.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\test\java\projectdaw\package-info.java">
+</file>
+<file name="C:\MAMP\htdocs\ProjectDAW\src\test\java\projectdaw\ProjectDawTest.java">
+</file>
+</checkstyle>

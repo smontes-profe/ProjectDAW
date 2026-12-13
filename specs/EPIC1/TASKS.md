@@ -15,9 +15,9 @@
 
 ## US2 - Automated quality foundation
 
-- [x] [T5] Configure JUnit 5 and AssertJ, and add a GitHub Actions workflow to run tests for relevant changes and pull requests to `master`.
-- [x] [T6] Configure JaCoCo to enforce at least 80% coverage for `model`. **Depends on:** T2, T5.
-- [x] [T7] Configure Checkstyle as an automated quality check and include it in the pull-request workflow. **Depends on:** T5.
+- [>] [T5] Configure JUnit 5 and AssertJ, and add a GitHub Actions workflow to run tests for relevant changes and pull requests to `master`.
+- [>] [T6] Configure JaCoCo to enforce at least 80% coverage for `model`. **Depends on:** T2, T5.
+- [>] [T7] Configure Checkstyle as an automated quality check and include it in the pull-request workflow. **Depends on:** T5.
 
 ## US3 - Traceable architecture
 
@@ -26,3 +26,5 @@
 ## Validation Note
 
 Tests and quality checks must be executed and approved by a human before the epic is considered complete.
+US2 review was reopened after CI reported Checkstyle violations; the corrected
+build requires human validation.

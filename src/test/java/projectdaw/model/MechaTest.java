@@ -9,50 +9,75 @@ class MechaTest {
 
     @Test
     void startsAtTheRequestedPosition() {
-        Mecha mecha = new Mecha(20, 30, 800, 600);
+        final int startX = 20;
+        final int startY = 30;
+        final int width = 800;
+        final int height = 600;
+        Mecha mecha = new Mecha(startX, startY, width, height);
 
-        assertThat(mecha.getX()).isEqualTo(20);
-        assertThat(mecha.getY()).isEqualTo(30);
+        assertThat(mecha.getX()).isEqualTo(startX);
+        assertThat(mecha.getY()).isEqualTo(startY);
     }
 
     @Test
     void movesInsideThePlayableArea() {
-        Mecha mecha = new Mecha(100, 100, 800, 600);
+        final int start = 100;
+        final int width = 800;
+        final int height = 600;
+        final int deltaX = 25;
+        final int deltaY = -40;
+        final int expectedX = 125;
+        final int expectedY = 60;
+        Mecha mecha = new Mecha(start, start, width, height);
 
-        mecha.move(25, -40);
+        mecha.move(deltaX, deltaY);
 
-        assertThat(mecha.getX()).isEqualTo(125);
-        assertThat(mecha.getY()).isEqualTo(60);
+        assertThat(mecha.getX()).isEqualTo(expectedX);
+        assertThat(mecha.getY()).isEqualTo(expectedY);
     }
 
     @Test
     void supportsCombinedHorizontalAndVerticalMovement() {
-        Mecha mecha = new Mecha(100, 100, 800, 600);
+        final int start = 100;
+        final int width = 800;
+        final int height = 600;
+        final int deltaX = 8;
+        final int deltaY = -8;
+        final int expectedX = 108;
+        final int expectedY = 92;
+        Mecha mecha = new Mecha(start, start, width, height);
 
-        mecha.move(8, -8);
+        mecha.move(deltaX, deltaY);
 
-        assertThat(mecha.getX()).isEqualTo(108);
-        assertThat(mecha.getY()).isEqualTo(92);
+        assertThat(mecha.getX()).isEqualTo(expectedX);
+        assertThat(mecha.getY()).isEqualTo(expectedY);
     }
 
     @Test
     void clampsMovementAtEveryBoundary() {
-        Mecha mecha = new Mecha(100, 100, 800, 600);
+        final int start = 100;
+        final int width = 800;
+        final int height = 600;
+        final int negativeMovement = -200;
+        final int positiveMovement = 1000;
+        Mecha mecha = new Mecha(start, start, width, height);
 
-        mecha.move(-200, -200);
+        mecha.move(negativeMovement, negativeMovement);
         assertThat(mecha.getX()).isZero();
         assertThat(mecha.getY()).isZero();
 
-        mecha.move(1000, 1000);
-        assertThat(mecha.getX()).isEqualTo(800);
-        assertThat(mecha.getY()).isEqualTo(600);
+        mecha.move(positiveMovement, positiveMovement);
+        assertThat(mecha.getX()).isEqualTo(width);
+        assertThat(mecha.getY()).isEqualTo(height);
     }
 
     @Test
     void rejectsAPlayableAreaWithNonPositiveDimensions() {
-        assertThatThrownBy(() -> new Mecha(0, 0, 0, 600))
+        final int width = 800;
+        final int height = 600;
+        assertThatThrownBy(() -> new Mecha(0, 0, 0, height))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new Mecha(0, 0, 800, -1))
+        assertThatThrownBy(() -> new Mecha(0, 0, width, -1))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

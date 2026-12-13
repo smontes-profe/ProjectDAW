@@ -12,24 +12,46 @@ import projectdaw.model.Mecha;
  */
 public class MechaView {
 
-    private static final double TARGET_FRAME_DURATION_NANOSECONDS = 1_000_000_000.0 / 60.0;
+    /** Minimum time between renders at the target frame rate. */
+    private static final double TARGET_FRAME_DURATION_NANOSECONDS =
+            1_000_000_000.0 / 60.0;
+    /** Width and height of the square mecha placeholder. */
     private static final double MECHA_SIZE = 40;
+    /** Width of the drawing area. */
+    private static final int CANVAS_WIDTH = 800;
+    /** Height of the drawing area. */
+    private static final int CANVAS_HEIGHT = 600;
 
+    /** Root node supplied to the scene. */
     private final StackPane root;
+    /** Drawing surface for the playable area. */
     private final Canvas canvas;
+    /** Drawing operations for the canvas. */
     private final GraphicsContext graphics;
+    /** Model whose position is rendered. */
     private final Mecha mecha;
 
+    /** Timestamp of the last rendered frame. */
     private long previousFrameTime;
 
-    public MechaView(Mecha mecha) {
-        this.mecha = mecha;
-        canvas = new Canvas(800, 600);
+    /**
+     * Creates the canvas and starts rendering the supplied model.
+     *
+     * @param model mecha to render
+     */
+    public MechaView(final Mecha model) {
+        this.mecha = model;
+        canvas = new Canvas(CANVAS_WIDTH, CANVAS_HEIGHT);
         graphics = canvas.getGraphicsContext2D();
         root = new StackPane(canvas);
         startRenderLoop();
     }
 
+    /**
+     * Returns the root node containing the canvas.
+     *
+     * @return view root node
+     */
     public StackPane getRoot() {
         return root;
     }
@@ -40,9 +62,10 @@ public class MechaView {
     private void startRenderLoop() {
         AnimationTimer timer = new AnimationTimer() {
             @Override
-            public void handle(long currentFrameTime) {
+            public void handle(final long currentFrameTime) {
                 if (previousFrameTime == 0
-                        || currentFrameTime - previousFrameTime >= TARGET_FRAME_DURATION_NANOSECONDS) {
+                        || currentFrameTime - previousFrameTime
+                        >= TARGET_FRAME_DURATION_NANOSECONDS) {
                     render();
                     previousFrameTime = currentFrameTime;
                 }
