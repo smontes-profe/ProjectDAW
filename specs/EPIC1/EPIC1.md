@@ -69,7 +69,7 @@ initial skeleton, so I can study the MVC and model-view interactions.
 
 ## Dependencies
 
-- Java 21 LTS.
+- Java 25 LTS.
 - JavaFX.
 - GitHub Actions.
 - JUnit 5, AssertJ, JaCoCo, and Checkstyle.

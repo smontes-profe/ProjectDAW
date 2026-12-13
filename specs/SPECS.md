@@ -24,7 +24,7 @@ contract. The final user is a desktop player seeking fast arcade action.
 
 ## How
 
-Use Java 21 LTS and JavaFX.
+Use Java 25 LTS and JavaFX.
 
 - FXML and CSS provide menus, chassis selection, the tactical HUD, and upgrade
   cards.

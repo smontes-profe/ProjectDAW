@@ -9,7 +9,7 @@ single maintainable system.
 
 ## Technology Stack
 
-- Java 21 LTS.
+- Java 25 LTS.
 - JavaFX.
 - FXML and CSS for menus, selection screens, HUD, and upgrade cards.
 - A dedicated JavaFX Canvas for the 60 FPS real-time render loop.

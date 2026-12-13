@@ -1,6 +1,6 @@
 # ProjectDAW
 
-[![Java 21](https://img.shields.io/badge/Java-21_LTS-orange.svg)](https://openjdk.org/projects/jdk/21/)
+[![Java 25](https://img.shields.io/badge/Java-25_LTS-orange.svg)](https://openjdk.org/projects/jdk/25/)
 [![JavaFX](https://img.shields.io/badge/JavaFX-21.0.2-blue.svg)](https://openjfx.io/)
 [![Maven](https://img.shields.io/badge/Maven-Enabled-red.svg)](https://maven.apache.org/)
 [![CI](https://github.com/smontes-profe/ProjectDAW/actions/workflows/ci.yml/badge.svg)](https://github.com/smontes-profe/ProjectDAW/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ package independent from JavaFX.
 - JavaFX desktop application.
 - 800 x 600 playable window.
 - Geometric mecha placeholder.
-- Java 21 model with boundary-aware movement.
+- Java 25 model with boundary-aware movement.
 - Arrow-key and WASD controls.
 - JavaFX `AnimationTimer` targeting 60 FPS.
 - JUnit 5 and AssertJ unit tests.
@@ -28,7 +28,7 @@ package independent from JavaFX.
 
 ## Requirements
 
-- Java 21 LTS.
+- Java 25 LTS.
 - Maven.
 - Windows, for the included `launch.bat` launcher.
 
